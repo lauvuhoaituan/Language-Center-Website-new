@@ -1,0 +1,102 @@
+﻿@model PagedList.IPagedList<Language_Center_Website_new.Models.Program>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Program List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ShowProgramSearch = true;
+}
+
+<h2>Program List</h2>
+
+<!-- ================= NAVBAR SEARCH ================= -->
+@section NavbarSearch {
+    @using (Html.BeginForm("ProgramList", "Home", FormMethod.Get))
+    {
+        <div class="d-flex">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.Keyword"
+                   placeholder="Search program..."
+                   class="form-control me-2" />
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+        </div>
+    }
+}
+
+<br />
+
+<!-- ================= FILTER (AUTO SUBMIT) ================= -->
+@using (Html.BeginForm("ProgramList", "Home", FormMethod.Get, new { id = "filterForm" }))
+{
+    <input type="hidden" name="searchString" value="@ViewBag.Keyword" />
+
+    <select name="level" class="form-select"
+            onchange="document.getElementById('filterForm').submit();">
+        <option value="">All Level</option>
+        <option value="Beginner" @(ViewBag.Level == "Beginner" ? "selected" : "")>Beginner</option>
+        <option value="Intermediate" @(ViewBag.Level == "Intermediate" ? "selected" : "")>Intermediate</option>
+        <option value="Advanced" @(ViewBag.Level == "Advanced" ? "selected" : "")>Advanced</option>
+    </select>
+}
+
+<br />
+
+<!-- ================= LIST ================= -->
+<div class="row">
+	@foreach (var item in Model)
+	{
+		<div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+			<div class="card h-100 shadow-sm">
+				<img src="@item.Image" class="card-img-top" alt="@item.ProgramName" style="height:240px; object-fit:cover;" />
+
+				<div class="card-body d-flex flex-column">
+					<h5 class="card-title">@item.ProgramName</h5>
+					<p class="text-muted mb-1"><strong>Level:</strong> @item.Level</p>
+                    <p class="text-muted mb-2"><strong>Duration:</strong> @item.Duration</p>
+					<p class="text-muted mb-3"><strong>Fee:</strong> @item.Fee</p>
+				</div>
+
+				<div class="card-footer p-0">
+					<a href="@Url.Action("ProgramDetail", "Home", new { id = item.ProgramID })" class="d-block text-center text-white" style="background:var(--bs-dark); padding:10px 0; text-decoration:none; font-weight:600;">DETAIL</a>
+				</div>
+			</div>
+		</div>
+	}
+</div>
+
+<!-- ================= PAGINATION ================= -->
+<div class="row">
+    <div class="col-12 text-center">
+        <div>Page: @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</div>
+    </div>
+</div>
+
+<div>
+  <ul class="pagination">
+    <li class="page-item disabled">
+      <a class="page-link" href="#">&laquo;</a>
+    </li>
+    <li class="page-item active">
+      <a class="page-link" href="#">1</a>
+    </li>
+    <li class="page-item">
+      <a class="page-link" href="#">2</a>
+    </li>
+    <li class="page-item">
+      <a class="page-link" href="#">3</a>
+    </li>
+    <li class="page-item">
+      <a class="page-link" href="#">4</a>
+    </li>
+    <li class="page-item">
+      <a class="page-link" href="#">5</a>
+    </li>
+    <li class="page-item">
+      <a class="page-link" href="#">&raquo;</a>
+    </li>
+  </ul>
+</div>

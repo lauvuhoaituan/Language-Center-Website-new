@@ -1,0 +1,43 @@
+﻿@model List<Language_Center_Website_new.Models.PaymentVM>
+
+@{
+    ViewBag.Title = "My Payments";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>My Payments</h2>
+
+<div class="row">
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning">
+            No payment found.
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <div class="col-md-6">
+                <div class="card p-3 mb-3">
+
+                    <h5>Class: @item.ClassName</h5>
+
+                    <p><b>Amount:</b> @item.Amount VNĐ</p>
+
+                    <p><b>Payment Date:</b> @item.PaymentDate</p>
+
+                    <p>
+                        <b>Status:</b>
+                        <span class="badge bg-success">
+                            @item.PaymentStatus
+                        </span>
+                    </p>
+
+                    <p><b>Method:</b> @item.PaymentMethod</p>
+
+                </div>
+            </div>
+        }
+    }
+</div>

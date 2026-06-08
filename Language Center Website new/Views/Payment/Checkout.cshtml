@@ -1,0 +1,21 @@
+﻿@model Language_Center_Website_new.Models.PaymentVM
+
+<h2>Payment</h2>
+
+<div class="card p-4">
+
+    <h4>Class: @Model.ClassName</h4>
+
+    <p><b>Amount:</b> @Model.Amount VNĐ</p>
+
+    <p><b>Status:</b> @Model.PaymentStatus</p>
+
+    <form method="post" action="@Url.Action("Pay", "Payment")">
+        <input type="hidden" name="registrationId" value="@Model.ClassID" />
+
+        <button type="submit" class="btn btn-success">
+            Pay Now
+        </button>
+    </form>
+
+</div>

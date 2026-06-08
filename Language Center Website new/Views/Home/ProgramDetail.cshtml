@@ -1,0 +1,46 @@
+﻿@model Language_Center_Website_new.Models.Program
+
+@{
+    ViewBag.Title = "Program Detail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="card mb-4 shadow-sm">
+        <div class="row g-0">
+            <div class="col-md-4 d-flex align-items-center justify-content-center p-3">
+                <img src="@Model.Image" class="img-fluid rounded" alt="@Model.ProgramName" style="max-height:320px; object-fit:cover;" />
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h2 class="card-title">@Model.ProgramName</h2>
+
+                    <p class="mb-1"><strong>Level:</strong> @Model.Level</p>
+                    <p class="mb-1"><strong>Duration:</strong> @Model.Duration</p>
+                    <p class="mb-1"><strong>Fee:</strong> @Model.Fee</p>
+                    <p class="mb-1"><strong>Description:</strong> @Model.Description</p>
+                    <p class="mb-1"><strong>Output Standard:</strong> @Model.OutputStandard</p>
+
+                    <!-- REGISTER BUTTON -->
+                    <a href="@Url.Action("RegisterClass", "Class")" class="btn btn-info btn-lg">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- RELATED CLASSES -->
+    <h3 class="mb-3">Related Classes</h3>
+    <div class="list-group">
+        @foreach (var c in ViewBag.RelatedClasses)
+        {
+            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>@c.ClassName</strong>
+                </div>
+                <small class="text-muted">Room: @c.Room</small>
+            </a>
+        }
+    </div>
+</div>

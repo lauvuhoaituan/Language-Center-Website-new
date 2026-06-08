@@ -1,0 +1,115 @@
+﻿@model Language_Center_Website_new.Models.Student
+
+@{
+    ViewBag.Title = "My Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">My Profile</h2>
+
+    <div class="row g-4">
+        <!-- LEFT: Avatar -->
+        <div class="col-lg-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <img src="@Url.Content(Model.Avatar)"
+                         class="rounded-circle img-thumbnail mb-3"
+                         style="width:180px; height:180px; object-fit:cover;"
+                         alt="Avatar" />
+
+                    @using (Html.BeginForm("UploadAvatar", "Student", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        <div class="mb-3">
+                            <input type="file" name="avatar" class="form-control form-control-sm" />
+                        </div>
+                        <div>
+                            <button class="btn btn-primary btn-sm">Upload Avatar</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Profile Info -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- UPDATE PROFILE -->
+                    @using (Html.BeginForm("EditProfile", "Student", FormMethod.Post))
+                    {
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label">Full Name</label>
+                            <div class="col-sm-9">
+                                <input type="text" name="fullName" value="@Model.FullName" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label">Phone</label>
+                            <div class="col-sm-9">
+                                <input type="text" name="phone" value="@Model.Phone" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label">Address</label>
+                            <div class="col-sm-9">
+                                <input type="text" name="address" value="@Model.Address" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label">Gender</label>
+                            <div class="col-sm-9">
+                                <input type="text" name="gender" value="@Model.Gender" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-3"></div>
+                            <div class="col-sm-9">
+                                <button class="btn btn-success">Update Profile</button>
+                            </div>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <!-- CHANGE PASSWORD -->
+                    @using (Html.BeginForm("ChangePassword", "Student", FormMethod.Post))
+                    {
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label">Old Password</label>
+                            <div class="col-sm-9">
+                                <input type="password" name="oldPassword" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label">New Password</label>
+                            <div class="col-sm-9">
+                                <input type="password" name="newPassword" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label">Confirm Password</label>
+                            <div class="col-sm-9">
+                                <input type="password" name="confirmPassword" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-3"></div>
+                            <div class="col-sm-9">
+                                <button class="btn btn-warning">Change Password</button>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

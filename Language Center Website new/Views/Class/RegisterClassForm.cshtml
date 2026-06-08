@@ -1,0 +1,39 @@
+﻿@model Language_Center_Website_new.Models.Class
+
+@{
+    ViewBag.Title = "Registration Information";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Registration Information</h2>
+
+<div class="card p-4">
+
+    <h4>Class: @Model.ClassName</h4>
+    <p>Room: @Model.Room</p>
+
+    <form method="post" action="@Url.Action("RegisterClass", "Class")">
+
+        <input type="hidden" name="classId" value="@Model.ClassID" />
+
+        <div class="mb-3">
+            <label>Full Name</label>
+            <input type="text" name="fullName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Phone</label>
+            <input type="text" name="phone" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Note</label>
+            <textarea name="note" class="form-control"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-dark">
+            Confirm Registration
+        </button>
+    </form>
+
+</div>

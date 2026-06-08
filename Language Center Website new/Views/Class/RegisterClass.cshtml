@@ -1,0 +1,61 @@
+﻿@model List<Language_Center_Website_new.Models.Class>
+
+@{
+    ViewBag.Title = "Register Class";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Register Class</h2>
+
+<!-- TOAST MESSAGE (nên đặt ngoài if/else) -->
+@if (TempData["Toast"] != null)
+{
+    <div id="toastMessage"
+         class="alert alert-@TempData["ToastType"]"
+         style="position:fixed; top:20px; right:20px; z-index:9999;">
+        @TempData["Toast"]
+    </div>
+
+    <script>
+        setTimeout(function () {
+            var toast = document.getElementById("toastMessage");
+            if (toast) {
+                toast.style.transition = "opacity 0.5s";
+                toast.style.opacity = "0";
+                setTimeout(() => toast.remove(), 500);
+            }
+        }, 2000);
+    </script>
+}
+
+@if (Session["UserID"] == null)
+{
+    <div class="alert alert-warning">
+        You must login first to register class.
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4">
+                <div class="card mb-3 p-3">
+
+                    <h5>@item.ClassName</h5>
+                    <p>Room: @item.Room</p>
+                    <p>Max Students: @item.MaxStudents</p>
+
+                    <form method="get" action="@Url.Action("RegisterClassForm", "Class")">
+                        <input type="hidden" name="classId" value="@item.ClassID" />
+
+                        <button type="submit" class="btn btn-dark w-100">
+                            Register This Class
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        }
+    </div>
+}
